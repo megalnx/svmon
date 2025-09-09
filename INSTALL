@@ -1,0 +1,16 @@
+How to install:
+
+Using Perl MakeMaker:
+
+perl Makefile.PL
+make install
+
+
+Using autotools:
+
+./configure \
+  --prefix=/usr \
+  --sysconfdir=/usr/local/etc \
+  --datarootdir=/usr/local/share
+perl Makefile.PL
+make install

@@ -1,0 +1,11 @@
+# perl temp files
+MANIFEST.bak
+/blib
+# build files
+/config.log
+/config.status
+/configure
+Makefile
+Makefile.old
+svmon-*.tar.gz
+*~

@@ -1,0 +1,35 @@
+=pod
+
+=head1 NAME
+
+svmon.pl - manual page for svmon.pl 0.1
+
+=head1 DESCRIPTION
+
+The svmon.pl is a webserver monitor tool for SlackVirt.
+
+=head1 OPTIONS
+
+       --config <config-file>
+
+       --interface <ip4>
+              interface address for listen
+
+       --port <N>
+              port to listenm
+
+       --reload <N>
+              reload time (in seconds)
+
+       --template <template-name>
+              template name
+
+       --daemon
+              run in the background
+
+       --verbose
+              be verbose
+
+       --help
+
+=cut

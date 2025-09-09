@@ -1,0 +1,41 @@
+# svmon Makefile.PL.in
+
+$PREFIX = "@prefix@";
+if ( "@prefix@" eq "/" ) {
+  $INSTALLSITESCRIPT = "/usr/sbin";
+} else {
+  $INSTALLSITESCRIPT = "@prefix@/local/sbin";
+}
+
+use ExtUtils::MakeMaker;
+WriteMakefile(
+    NAME => q[svmon],
+    AUTHOR => 'William PC',
+    VERSION_FROM => 'lib/SVmon.pm',
+    EXE_FILES => [
+	    'scripts/svmon.pl'
+    ],
+    INSTALLSITESCRIPT => "$INSTALLSITESCRIPT",
+    PREREQ_PM => {
+	'Socket' => 0,
+	'IO::Select' => 0,
+	'threads' => 0
+    },
+    dist => {
+        COMPRESS  => 'gzip',
+        SUFFIX    => '.gz',
+        ZIP       => 'zip',
+        ZIPFLAGS  => '-r'
+    },	
+);
+
+sub MY::postamble {
+    return <<'MAKE_FRAG';
+install ::
+	sed -i 's#^\(our $$templateDir =\).*#\1 "\$(DESTDIR)/usr/local/share/svmon";#' lib/SVmon.pm
+	mkdir -p $(DESTDIR)@sysconfdir@/$(NAME)
+	install -m0644 data/svmon.cfg $(DESTDIR)@sysconfdir@/$(NAME)
+	mkdir -p $(DESTDIR)@datadir@/$(NAME)
+	install -m0644 data/template* $(DESTDIR)@datadir@/$(NAME)
+MAKE_FRAG
+}
